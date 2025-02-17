@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Basketball Game</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			background: linear-gradient(135deg, #ff7f50, #ff6347);
+			font-family: 'Arial', sans-serif;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			height: 100vh;
+			color: white;
+			overflow: hidden;
+		}
+
+		.main {
+			position: relative;
+			width: 100%;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		}
+
+		.score {
+			position: absolute;
+			top: 20px;
+			font-size: 30px;
+			font-weight: bold;
+			color: #fff;
+			text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+		}
+
+		.basket {
+			bottom: 20px;
+			position: absolute;
+			width: 220px;
+			height: 150px;
+			background-color: #f04e23;
+			border-radius: 25px 25px 0 0;
+			box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+			border: 5px solid #fff;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			overflow: hidden;
+		}
+
+		.basket:before {
+			content: "";
+			position: absolute;
+			width: 180px;
+			height: 100px;
+			border: 5px dashed #fff;
+			border-radius: 15px;
+		}
+
+		.circle {
+			position: absolute;
+			width: 70px;
+			height: 70px;
+			background-color: #f57c00;
+			border-radius: 50%;
+			box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			animation: bounce 1s ease-in-out infinite;
+			border: 5px solid #d75e00;
+		}
+
+		.circle:before,
+		.circle:after {
+			content: "";
+			position: absolute;
+			background-color: #000;
+			border-radius: 50%;
+			z-index: 1;
+		}
+
+		.circle:before {
+			width: 8px;
+			height: 50px;
+			top: 0;
+			left: 50%;
+			transform: translateX(-50%) rotate(60deg);
+		}
+
+		.circle:after {
+			width: 8px;
+			height: 50px;
+			top: 0;
+			left: 50%;
+			transform: translateX(-50%) rotate(-60deg);
+		}
+
+		.circle .line1,
+		.circle .line2,
+		.circle .line3,
+		.circle .line4 {
+			position: absolute;
+			background-color: #000;
+			border-radius: 50%;
+			z-index: 0;
+		}
+
+		.circle .line1 {
+			width: 8px;
+			height: 100px;
+			top: 0;
+			left: 25%;
+			transform: translateX(-50%) rotate(45deg);
+		}
+
+		.circle .line2 {
+			width: 8px;
+			height: 100px;
+			top: 0;
+			left: 50%;
+			transform: translateX(-50%) rotate(0deg);
+		}
+
+		.circle .line3 {
+			width: 8px;
+			height: 100px;
+			top: 0;
+			left: 75%;
+			transform: translateX(-50%) rotate(-45deg);
+		}
+
+		.circle .line4 {
+			width: 8px;
+			height: 100px;
+			top: 0;
+			left: 50%;
+			transform: translateX(-50%) rotate(90deg);
+		}
+
+		@keyframes bounce {
+
+			0%,
+			100% {
+				transform: translateY(0);
+			}
+
+			50% {
+				transform: translateY(-15px);
+			}
+		}
+	</style>
+</head>
+
+<body>
+	<div class="main">
+		<div class="score">Score: 0 </div>
+		<div class="basket"></div>
+		<div class="circle"></div>
+	</div>
+	<script src="js/main.js"></script>
+</body>
+
+</html>
