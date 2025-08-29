@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', function(e) {
 			circle.style.left = getRandomPosition() + 'px';
 
 			if (intervalTime > 4) {
-				intervalTime -= 2; 
+				intervalTime -= 0.4; 
 				clearInterval(timer); 
 				timer = setInterval(arguments.callee, intervalTime); 
 			}
